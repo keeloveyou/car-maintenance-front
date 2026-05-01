@@ -1,0 +1,157 @@
+<view class="container">
+  <view class="weui-panel weui-panel_access">
+    <view class="weui-panel__bd">
+      <view class="weui-cells weui-cells_form">
+        <view class="weui-cell weui-cell_access">
+          <view class="weui-cell__hd">
+            <view class="weui-label">日期</view>
+          </view>
+          <view class="weui-cell__bd">
+            <picker 
+              mode="date" 
+              value="{{form.date}}" 
+              start="1990-01-01" 
+              end="2099-12-31"
+              bindchange="onDateChange"
+            >
+              <view class="weui-input">
+                {{form.date || '请选择日期'}}
+              </view>
+            </picker>
+          </view>
+        </view>
+        
+        <view class="weui-cell weui-cell_access">
+          <view class="weui-cell__hd">
+            <view class="weui-label">金额(元) <text class="required">*</text></view>
+          </view>
+          <view class="weui-cell__bd">
+            <input 
+              class="weui-input"
+              type="digit"
+              placeholder="请输入金额"
+              value="{{form.amount}}"
+              data-field="amount"
+              bindinput="onInputChange"
+            />
+          </view>
+        </view>
+        
+        <view class="weui-cell weui-cell_access">
+          <view class="weui-cell__hd">
+            <view class="weui-label">里程(km)</view>
+          </view>
+          <view class="weui-cell__bd">
+            <input 
+              class="weui-input"
+              type="number"
+              placeholder="请输入里程数"
+              value="{{form.mileage}}"
+              data-field="mileage"
+              bindinput="onInputChange"
+            />
+          </view>
+        </view>
+
+        <block wx:if="{{type === 'fuel'}}">
+          <view class="weui-panel__hd" style="padding: 20rpx 30rpx;">
+            <text class="section-title">加油信息</text>
+          </view>
+          
+          <view class="weui-cell weui-cell_access">
+            <view class="weui-cell__hd">
+              <view class="weui-label">油量(升)</view>
+            </view>
+            <view class="weui-cell__bd">
+              <input 
+                class="weui-input"
+                type="digit"
+                placeholder="可选"
+                value="{{fuelForm.fuel_amount}}"
+                data-field="fuel_amount"
+                bindinput="onFuelInputChange"
+              />
+            </view>
+          </view>
+          
+          <view class="weui-cell weui-cell_access">
+            <view class="weui-cell__hd">
+              <view class="weui-label">油价(元/升)</view>
+            </view>
+            <view class="weui-cell__bd">
+              <input 
+                class="weui-input"
+                type="digit"
+                placeholder="可选"
+                value="{{fuelForm.fuel_price}}"
+                data-field="fuel_price"
+                bindinput="onFuelInputChange"
+              />
+            </view>
+          </view>
+          
+          <view class="weui-cell weui-cell_switch">
+            <view class="weui-cell__bd">是否加满</view>
+            <view class="weui-cell__ft">
+              <switch checked="{{fuelForm.is_full_tank}}" data-field="is_full_tank" bindchange="onSwitchChange" />
+            </view>
+          </view>
+          
+          <view class="weui-cell weui-cell_switch">
+            <view class="weui-cell__bd">加油前是否报警</view>
+            <view class="weui-cell__ft">
+              <switch checked="{{fuelForm.had_fuel_warning}}" data-field="had_fuel_warning" bindchange="onSwitchChange" />
+            </view>
+          </view>
+          
+          <view class="weui-cell weui-cell_switch">
+            <view class="weui-cell__bd">上次加油是否记录</view>
+            <view class="weui-cell__ft">
+              <switch checked="{{fuelForm.recorded_oil_change}}" data-field="recorded_oil_change" bindchange="onSwitchChange" />
+            </view>
+          </view>
+        </block>
+
+        <block wx:if="{{type === 'maintenance'}}">
+          <view class="weui-panel__hd" style="padding: 20rpx 30rpx;">
+            <text class="section-title">维保项目</text>
+          </view>
+          
+          <view class="weui-cell weui-cell_access">
+            <view class="weui-cell__hd">
+              <view class="weui-label">维保子项目</view>
+            </view>
+            <view class="weui-cell__bd">
+              <textarea 
+                class="weui-textarea"
+                value="{{maintenanceForm.maintenance_items}}" 
+                placeholder="多个项目用逗号分隔，如：空调滤芯、空气滤芯"
+                data-field="maintenance_items"
+                bindinput="onMaintenanceInputChange"
+              />
+            </view>
+          </view>
+        </block>
+
+        <view class="weui-cell weui-cell_access">
+          <view class="weui-cell__hd">
+            <view class="weui-label">备注</view>
+          </view>
+          <view class="weui-cell__bd">
+            <input 
+              class="weui-input"
+              placeholder="可选"
+              value="{{form.remark}}"
+              data-field="remark"
+              bindinput="onInputChange"
+            />
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="button-sp-area">
+    <button class="weui-btn weui-btn_primary" bindtap="onSubmit">保存</button>
+  </view>
+</view>

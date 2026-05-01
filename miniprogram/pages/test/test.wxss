@@ -1,0 +1,10 @@
+.container {
+  padding: 40rpx;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 30rpx;
+  align-items: center;
+}

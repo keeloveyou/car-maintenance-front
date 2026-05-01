@@ -1,0 +1,74 @@
+<view class="container">
+  <view class="weui-panel weui-panel_access">
+    <view class="weui-panel__hd">
+      <picker mode="selector" range="{{vehicles}}" range-key="plate_number" bindchange="onVehicleChange">
+        <view class="vehicle-selector">
+          <text class="selector-label">选择车辆:</text>
+          <text class="selector-value" wx:for="{{vehicles}}" wx:key="id" wx:if="{{item.id === selectedVehicleId}}">{{item.plate_number}}</text>
+          <text class="selector-value" wx:if="{{!selectedVehicleId}}">请选择</text>
+          <text class="selector-arrow">›</text>
+        </view>
+      </picker>
+      <view class="add-btn" bindtap="onAddMaintenance">
+        <text class="add-icon">+</text>
+        <text>添加保养</text>
+      </view>
+    </view>
+
+    <view class="weui-panel__bd" wx:if="{{maintenances.length > 0}}">
+      <mp-slideview 
+        wx:for="{{maintenances}}" 
+        wx:key="id"
+        data-id="{{item.id}}"
+        buttons="{{slideButtons}}"
+        bindbuttontap="onSlideTap"
+      >
+        <view class="maintenance-card" data-id="{{item.id}}" bindtap="onEditMaintenance">
+          <view class="maintenance-icon">🔧</view>
+          <view class="maintenance-info">
+            <view class="maintenance-header">
+              <view class="maintenance-type">{{item.type || '常规保养'}}</view>
+              <view class="maintenance-cost">¥{{item.cost_formatted}}</view>
+            </view>
+            <view class="maintenance-date">{{item.date_formatted}}</view>
+            <view class="maintenance-detail">
+              <view class="detail-item">
+                <text class="detail-label">里程</text>
+                <text class="detail-value">{{item.mileage || 0}} km</text>
+              </view>
+            </view>
+            <view class="maintenance-remark" wx:if="{{item.remark}}">
+              <text class="remark-label">备注:</text>
+              <text class="remark-text">{{item.remark}}</text>
+            </view>
+          </view>
+          <view class="maintenance-arrow">›</view>
+        </view>
+      </mp-slideview>
+    </view>
+
+    <empty-state 
+      wx:elif="{{selectedVehicleId}}"
+      icon="🔧" 
+      title="暂无保养记录" 
+      description="点击右上角按钮添加第一条保养记录吧"
+      show-button="{{false}}"
+    />
+
+    <empty-state 
+      wx:else
+      icon="🚗" 
+      title="请先选择车辆" 
+      description="请在上方选择或添加一辆车辆来查看保养记录"
+      show-button="{{false}}"
+    />
+  </view>
+
+  <mp-dialog 
+    show="{{showModal}}" 
+    title="确认删除" 
+    content="确定要删除这条保养记录吗？" 
+    buttons="{{dialogButtons}}"
+    bindbuttontap="onDialogTap"
+  />
+</view>

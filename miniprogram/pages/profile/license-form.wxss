@@ -1,0 +1,12 @@
+.container {
+  padding: 20rpx;
+}
+
+.required {
+  color: #ff4d4f;
+}
+
+.button-sp-area {
+  margin-top: 40rpx;
+  padding: 0 30rpx;
+}

@@ -1,0 +1,140 @@
+<view class="container">
+  <view class="weui-panel weui-panel_access">
+    <view class="weui-panel__hd">
+      <picker mode="selector" range="{{vehicles}}" range-key="plate_number" bindchange="onVehicleChange">
+        <view class="vehicle-selector">
+          <text class="selector-label">选择车辆:</text>
+          <text class="selector-value" wx:for="{{vehicles}}" wx:key="id" wx:if="{{item.id === selectedVehicleId}}">{{item.plate_number}}</text>
+          <text class="selector-value" wx:if="{{!selectedVehicleId}}">请选择</text>
+          <text class="selector-arrow">›</text>
+        </view>
+      </picker>
+      <view class="add-btn" bindtap="onAddExpense">
+        <text class="add-icon">+</text>
+        <text>添加记录</text>
+      </view>
+    </view>
+
+    <view class="weui-panel__bd">
+      <mp-tabs tabs="{{tabs}}" activeTab="{{currentTab}}" bindtabclick="switchTab" />
+    </view>
+  </view>
+
+  <view class="weui-panel weui-panel_access" wx:if="{{selectedVehicleId}}">
+    <view class="weui-panel__bd" wx:if="{{currentTab === 'fuel'}}">
+      <block wx:if="{{fuelExpenses.length > 0}}">
+        <mp-slideview 
+          wx:for="{{fuelExpenses}}" 
+          wx:key="id"
+          data-id="{{item.id}}"
+          data-type="fuel"
+          buttons="{{slideButtons}}"
+          bindbuttontap="onSlideTap"
+        >
+          <view class="expense-card">
+            <view class="expense-icon">⛽</view>
+            <view class="expense-info">
+              <view class="expense-header">
+                <view class="expense-type">加油</view>
+                <view class="expense-amount">¥{{item.amount_formatted}}</view>
+              </view>
+              <view class="expense-date">{{item.date_formatted}}</view>
+              <view class="expense-detail">
+                <view class="detail-item">
+                  <text class="detail-label">里程</text>
+                  <text class="detail-value">{{item.mileage || 0}} km</text>
+                </view>
+                <view class="detail-item" wx:if="{{item.fuel_amount}}">
+                  <text class="detail-label">油量</text>
+                  <text class="detail-value">{{item.fuel_amount}}L</text>
+                </view>
+              </view>
+              <view class="expense-detail" wx:if="{{item.fuel_price}}">
+                <view class="detail-item">
+                  <text class="detail-label">油价</text>
+                  <text class="detail-value">¥{{item.fuel_price}}/L</text>
+                </view>
+                <view class="detail-item" wx:if="{{item.is_full_tank !== null}}">
+                  <text class="detail-tag">{{item.is_full_tank ? '已加满' : '未加满'}}</text>
+                </view>
+              </view>
+              <view class="expense-remark" wx:if="{{item.remark}}">
+                <text class="remark-label">备注:</text>
+                <text class="remark-text">{{item.remark}}</text>
+              </view>
+            </view>
+            <view class="expense-arrow">›</view>
+          </view>
+        </mp-slideview>
+      </block>
+      <empty-state 
+        wx:else
+        icon="⛽" 
+        title="暂无加油记录" 
+        description="点击右上角按钮添加第一条加油记录吧"
+        show-button="{{false}}"
+      />
+    </view>
+
+    <view class="weui-panel__bd" wx:if="{{currentTab === 'maintenance'}}">
+      <block wx:if="{{maintenanceExpenses.length > 0}}">
+        <mp-slideview 
+          wx:for="{{maintenanceExpenses}}" 
+          wx:key="id"
+          data-id="{{item.id}}"
+          data-type="maintenance"
+          buttons="{{slideButtons}}"
+          bindbuttontap="onSlideTap"
+        >
+          <view class="expense-card">
+            <view class="expense-icon">🔧</view>
+            <view class="expense-info">
+              <view class="expense-header">
+                <view class="expense-type">维保</view>
+                <view class="expense-amount">¥{{item.amount_formatted}}</view>
+              </view>
+              <view class="expense-date">{{item.date_formatted}}</view>
+              <view class="expense-detail">
+                <view class="detail-item">
+                  <text class="detail-label">里程</text>
+                  <text class="detail-value">{{item.mileage || 0}} km</text>
+                </view>
+              </view>
+              <view class="expense-items" wx:if="{{item.maintenance_items}}">
+                <text class="item-tag">{{item.maintenance_items}}</text>
+              </view>
+              <view class="expense-remark" wx:if="{{item.remark}}">
+                <text class="remark-label">备注:</text>
+                <text class="remark-text">{{item.remark}}</text>
+              </view>
+            </view>
+            <view class="expense-arrow">›</view>
+          </view>
+        </mp-slideview>
+      </block>
+      <empty-state 
+        wx:else
+        icon="🔧" 
+        title="暂无维保记录" 
+        description="点击右上角按钮添加第一条维保记录吧"
+        show-button="{{false}}"
+      />
+    </view>
+  </view>
+
+  <empty-state 
+    wx:else
+    icon="🚗" 
+    title="请先选择车辆" 
+    description="请在上方选择或添加一辆车辆来查看费用记录"
+    show-button="{{false}}"
+  />
+
+  <mp-dialog 
+    show="{{showModal}}" 
+    title="确认删除" 
+    content="确定要删除这条费用记录吗？" 
+    buttons="{{dialogButtons}}"
+    bindbuttontap="onDialogTap"
+  />
+</view>

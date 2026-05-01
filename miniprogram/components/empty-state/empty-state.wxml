@@ -1,0 +1,18 @@
+<view class="empty-state" wx:if="{{show}}">
+  <view class="empty-icon-wrapper" wx:if="{{icon}}">
+    <text class="empty-icon">{{icon}}</text>
+  </view>
+  
+  <view class="empty-image-wrapper" wx:if="{{image}}">
+    <image class="empty-image" src="{{image}}" mode="aspectFit" />
+  </view>
+
+  <text class="empty-title" wx:if="{{title}}">{{title}}</text>
+  <text class="empty-desc" wx:if="{{description}}">{{description}}</text>
+  
+  <view class="empty-btn-wrapper" wx:if="{{showButton}}">
+    <view class="empty-btn" bindtap="onButtonTap">
+      <text>{{buttonText}}</text>
+    </view>
+  </view>
+</view>

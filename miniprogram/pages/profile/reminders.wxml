@@ -1,0 +1,51 @@
+<view class="container">
+  <!-- 标签页导航 -->
+  <view class="tabs-container" wx:if="{{tabs.length > 0}}">
+    <scroll-view scroll-x class="tabs-scroll" show-scrollbar="false">
+      <view class="tabs">
+        <view 
+          wx:for="{{tabs}}" 
+          wx:key="id"
+          class="tab-item {{activeTab === item.id ? 'active' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="onTabChange"
+        >
+          <text>{{item.label}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="weui-panel weui-panel_access">
+    <view class="weui-panel__hd">
+      <text class="header-title">提醒管理</text>
+    </view>
+
+    <view class="weui-panel__bd" wx:if="{{filteredReminders.length > 0}}">
+      <view 
+        wx:for="{{filteredReminders}}" 
+        wx:key="id"
+        class="reminder-card {{getUrgencyClass(item.days_until)}} virtual"
+      >
+        <view class="reminder-left">
+          <view class="reminder-type-tag {{item.reminder_type}}">{{item.type_name}}</view>
+          <view class="virtual-badge">系统</view>
+        </view>
+        <view class="reminder-info">
+          <view class="reminder-title">{{item.title || '提醒'}}</view>
+          <view class="reminder-content" wx:if="{{item.description}}">{{item.description}}</view>
+          <view class="reminder-date">到期日期: {{item.remind_date_formatted}}</view>
+          <view class="reminder-days">{{getDaysUntilText(item.days_until)}}</view>
+        </view>
+      </view>
+    </view>
+
+    <empty-state 
+      wx:else
+      icon="🔔" 
+      title="暂无提醒" 
+      description="{{activeTab === 'license' ? '完善驾照信息后，系统会自动生成提醒' : '完善车辆信息后，系统会自动生成提醒'}}"
+      show-button="{{false}}"
+    />
+  </view>
+</view>

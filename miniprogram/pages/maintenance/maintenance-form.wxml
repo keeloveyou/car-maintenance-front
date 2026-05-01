@@ -1,0 +1,95 @@
+<view class="container">
+  <view class="weui-panel weui-panel_access">
+    <view class="weui-panel__bd">
+      <view class="weui-cells weui-cells_form">
+        <view class="weui-cell weui-cell_access">
+          <view class="weui-cell__hd">
+            <view class="weui-label">保养类型 <text class="required">*</text></view>
+          </view>
+          <view class="weui-cell__bd">
+            <picker 
+              mode="selector" 
+              range="{{typeOptions}}" 
+              bindchange="onTypeChange"
+              value="{{typeIndex}}"
+            >
+              <view class="weui-input {{typeIndex === -1 ? 'placeholder' : ''}}">
+                {{typeIndex === -1 ? '请选择保养类型' : typeOptions[typeIndex]}}
+              </view>
+            </picker>
+          </view>
+        </view>
+        
+        <view class="weui-cell weui-cell_access">
+          <view class="weui-cell__hd">
+            <view class="weui-label">保养日期</view>
+          </view>
+          <view class="weui-cell__bd">
+            <picker 
+              mode="date" 
+              value="{{form.date}}" 
+              start="1990-01-01" 
+              end="2099-12-31"
+              bindchange="onDateChange"
+            >
+              <view class="weui-input">
+                {{form.date || '请选择日期'}}
+              </view>
+            </picker>
+          </view>
+        </view>
+        
+        <view class="weui-cell weui-cell_access">
+          <view class="weui-cell__hd">
+            <view class="weui-label">保养时里程(km)</view>
+          </view>
+          <view class="weui-cell__bd">
+            <input 
+              class="weui-input"
+              type="number"
+              placeholder="请输入里程数"
+              value="{{form.mileage}}"
+              data-field="mileage"
+              bindinput="onInputChange"
+            />
+          </view>
+        </view>
+        
+        <view class="weui-cell weui-cell_access">
+          <view class="weui-cell__hd">
+            <view class="weui-label">费用(元) <text class="required">*</text></view>
+          </view>
+          <view class="weui-cell__bd">
+            <input 
+              class="weui-input"
+              type="digit"
+              placeholder="请输入费用金额"
+              value="{{form.cost}}"
+              data-field="cost"
+              bindinput="onInputChange"
+            />
+          </view>
+        </view>
+        
+        <view class="weui-cell weui-cell_access">
+          <view class="weui-cell__hd">
+            <view class="weui-label">备注</view>
+          </view>
+          <view class="weui-cell__bd">
+            <input 
+              class="weui-input"
+              placeholder="可选"
+              value="{{form.remark}}"
+              data-field="remark"
+              bindinput="onInputChange"
+            />
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="button-sp-area">
+    <button class="weui-btn weui-btn_primary" bindtap="onSubmit">保存</button>
+  </view>
+</view>

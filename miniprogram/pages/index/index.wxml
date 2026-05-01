@@ -1,0 +1,69 @@
+<view class="container">
+  <view class="weui-panel weui-panel_access">
+    <view class="weui-panel__hd">
+      <text class="header-title">我的车辆</text>
+      <view class="add-btn" bindtap="onAddVehicle">
+        <text class="add-icon">+</text>
+        <text>添加车辆</text>
+      </view>
+    </view>
+
+    <view class="weui-panel__bd" wx:if="{{vehicles.length > 0}}">
+      <mp-slideview wx:for="{{vehicles}}" wx:key="id" data-id="{{item.id}}" buttons="{{slideButtons}}" bindbuttontap="onSlideTap" data-index="{{index}}">
+        <view class="vehicle-card {{item.hasUrgentReminder ? 'has-urgent' : ''}}" data-id="{{item.id}}" bindtap="onEditVehicle">
+          <!-- 车辆图标 -->
+          <view class="vehicle-icon">🚗</view>
+          
+          <!-- 车辆信息 -->
+          <view class="vehicle-info">
+            <view class="vehicle-header">
+              <view class="vehicle-name">{{item.brand}} {{item.model}}</view>
+              <view class="urgent-badge" wx:if="{{item.hasUrgentReminder}}">
+                <text>⚠️ {{item.urgentReminderCount}}</text>
+              </view>
+            </view>
+            <view class="vehicle-plate">{{item.plate_number}}</view>
+            <view class="vehicle-detail">
+              <view class="detail-item">
+                <text class="detail-label">里程</text>
+                <text class="detail-value">{{item.mileage || 0}} km</text>
+              </view>
+              <view class="detail-item" wx:if="{{item.purchase_date}}">
+                <text class="detail-label">购买</text>
+                <text class="detail-value">{{item.purchase_date}}</text>
+              </view>
+            </view>
+            <!-- 保险和年检状态 -->
+            <view class="vehicle-status" wx:if="{{item.registration_date || item.insurance_compulsory_date || item.insurance_commercial_date}}">
+              <view class="status-tag" wx:if="{{item.insurance_compulsory_date}}">
+                <text class="status-icon">🛡️</text>
+                <text>交强险</text>
+              </view>
+              <view class="status-tag" wx:if="{{item.insurance_commercial_date}}">
+                <text class="status-icon">🛡️</text>
+                <text>商业险</text>
+              </view>
+              <view class="status-tag" wx:if="{{item.registration_date}}">
+                <text class="status-icon">✅</text>
+                <text>年检</text>
+              </view>
+            </view>
+          </view>
+          
+          <!-- 箭头 -->
+          <view class="vehicle-arrow">›</view>
+        </view>
+      </mp-slideview>
+    </view>
+
+    <empty-state 
+      wx:else
+      icon="🚗" 
+      title="暂无车辆" 
+      description="点击右上角按钮添加您的第一辆车吧"
+      show-button="{{false}}"
+    />
+  </view>
+
+  <mp-dialog show="{{showModal}}" title="确认删除" content="确定要删除这辆车吗？删除后数据无法恢复。" buttons="{{dialogButtons}}" bindbuttontap="onDialogTap" />
+</view>

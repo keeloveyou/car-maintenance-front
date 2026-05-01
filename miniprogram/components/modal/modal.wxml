@@ -1,0 +1,14 @@
+<view class="modal-mask" wx:if="{{show}}" catchtap="onCancel">
+  <view class="modal-container" catchtap="">
+    <view class="modal-header">
+      <text class="modal-title">{{title}}</text>
+    </view>
+    <view class="modal-body">
+      <text class="modal-content">{{content}}</text>
+    </view>
+    <view class="modal-footer">
+      <view class="modal-btn modal-cancel" bindtap="onCancel">{{cancelText}}</view>
+      <view class="modal-btn modal-confirm" bindtap="onConfirm">{{confirmText}}</view>
+    </view>
+  </view>
+</view>

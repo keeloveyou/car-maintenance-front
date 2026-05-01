@@ -1,0 +1,30 @@
+.custom-navbar {
+  width: 100%;
+  background-color: #1890ff;
+  box-sizing: border-box;
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+}
+
+.navbar-content {
+  height: 44px;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+}
+
+.navbar-title {
+  color: #ffffff;
+  font-size: 34rpx;
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  text-align: center;
+}

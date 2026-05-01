@@ -1,0 +1,46 @@
+<view class="container">
+  <view class="weui-panel weui-panel_access">
+    <view class="weui-panel__bd">
+      <view class="weui-cells weui-cells_form">
+        <view class="weui-cell weui-cell_access">
+          <view class="weui-cell__hd">
+            <view class="weui-label">准驾车型 <text class="required">*</text></view>
+          </view>
+          <view class="weui-cell__bd">
+            <input 
+              class="weui-input"
+              placeholder="例如：C1、C2、A1 等" 
+              value="{{form.driving_type}}"
+              data-field="driving_type"
+              bindinput="onInputChange"
+            />
+          </view>
+        </view>
+        
+        <view class="weui-cell weui-cell_access">
+        <view class="weui-cell__hd">
+          <view class="weui-label">驾驶证有效期止 <text class="required">*</text></view>
+        </view>
+        <view class="weui-cell__bd">
+          <picker 
+            mode="date" 
+            value="{{form.license_expire_date}}" 
+            start="1990-01-01" 
+            end="2099-12-31"
+            data-field="license_expire_date"
+            bindchange="onDateChange"
+          >
+            <view class="weui-input">
+              {{form.license_expire_date || '请选择日期'}}
+            </view>
+          </picker>
+        </view>
+      </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="button-sp-area">
+    <button class="weui-btn weui-btn_primary" bindtap="onSubmit">保存</button>
+  </view>
+</view>

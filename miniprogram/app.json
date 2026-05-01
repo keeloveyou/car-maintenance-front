@@ -1,0 +1,82 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/index/vehicle-form",
+    "pages/maintenance/maintenance",
+    "pages/maintenance/maintenance-form",
+    "pages/expense/expense",
+    "pages/expense/expense-form",
+    "pages/profile/profile",
+    "pages/profile/reminders",
+    "pages/profile/license-form",
+    "pages/stats/stats",
+    "pages/test/test"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#1890ff",
+    "navigationBarTitleText": "养车宝",
+    "navigationBarTextStyle": "white",
+    "navigationStyle": "default"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#666666",
+    "selectedColor": "#1890ff",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "assets/icons/home.png",
+        "selectedIconPath": "assets/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/expense/expense",
+        "text": "加油",
+        "iconPath": "assets/icons/expense.png",
+        "selectedIconPath": "assets/icons/expense-active.png"
+      },
+      {
+        "pagePath": "pages/maintenance/maintenance",
+        "text": "保养",
+        "iconPath": "assets/icons/maintenance.png",
+        "selectedIconPath": "assets/icons/maintenance-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "assets/icons/profile.png",
+        "selectedIconPath": "assets/icons/profile-active.png"
+      }
+    ]
+  },
+  "usingComponents": {
+    "mp-dialog": "/weui-miniprogram/dialog/dialog",
+    "mp-toptips": "/weui-miniprogram/toptips/toptips",
+    "mp-cells": "/weui-miniprogram/cells/cells",
+    "mp-cell": "/weui-miniprogram/cell/cell",
+    "mp-form": "/weui-miniprogram/form/form",
+    "mp-form-page": "/weui-miniprogram/form-page/form-page",
+    "mp-slideview": "/weui-miniprogram/slideview/slideview",
+    "mp-badge": "/weui-miniprogram/badge/badge",
+    "mp-loading": "/weui-miniprogram/loading/loading",
+    "mp-icon": "/weui-miniprogram/icon/icon",
+    "mp-tabs": "/weui-miniprogram/tabbar/tabbar",
+    "mp-tabbar": "/weui-miniprogram/tabbar/tabbar",
+    "mp-searchbar": "/weui-miniprogram/searchbar/searchbar",
+    "mp-grids": "/weui-miniprogram/grids/grids",
+    "mp-grid": "/weui-miniprogram/grids/grids",
+    "mp-checkbox": "/weui-miniprogram/checkbox/checkbox",
+    "mp-checkbox-group": "/weui-miniprogram/checkbox-group/checkbox-group",
+    "mp-radio": "/weui-miniprogram/checkbox/checkbox",
+    "mp-radio-group": "/weui-miniprogram/checkbox-group/checkbox-group",
+    "mp-switch": "/weui-miniprogram/checkbox/checkbox",
+    "mp-slider": "/weui-miniprogram/checkbox/checkbox",
+    "mp-actionSheet": "/weui-miniprogram/actionsheet/actionsheet"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "requiredBackgroundModes": []
+}

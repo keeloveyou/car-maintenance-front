@@ -1,0 +1,51 @@
+<view class="container">
+  <view class="weui-panel weui-panel_access">
+    <view class="weui-panel__hd">
+      <view class="user-header" bindtap="onLogin">
+        <image 
+          class="avatar" 
+          src="{{userInfo.avatarUrl || '/assets/default-avatar.png'}}" 
+          mode="aspectFill"
+        />
+        <view class="user-info">
+          <text class="nickname">{{userInfo.nickName || '点击登录'}}</text>
+          <text class="desc">{{userInfo.nickName ? '养车宝，让爱车更省心' : '登录后享受更多服务'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="weui-panel weui-panel_access">
+    <view class="weui-panel__bd">
+      <view class="weui-cells weui-cells_after-title">
+        <view class="weui-cell weui-cell_access" bindtap="goToStats">
+          <view class="weui-cell__bd">
+            <view class="menu-item-content">
+              <text class="menu-icon">📊</text>
+              <text class="menu-text">数据统计</text>
+            </view>
+          </view>
+          <view class="weui-cell__ft weui-cell__ft_in-access"></view>
+        </view>
+        <view class="weui-cell weui-cell_access" bindtap="goToReminders">
+          <view class="weui-cell__bd">
+            <view class="menu-item-content">
+              <text class="menu-icon">🔔</text>
+              <text class="menu-text">提醒管理</text>
+            </view>
+          </view>
+          <view class="weui-cell__ft weui-cell__ft_in-access"></view>
+        </view>
+        <view class="weui-cell weui-cell_access" bindtap="goToSettings">
+          <view class="weui-cell__bd">
+            <view class="menu-item-content">
+              <text class="menu-icon">📄</text>
+              <text class="menu-text">驾照信息</text>
+            </view>
+          </view>
+          <view class="weui-cell__ft weui-cell__ft_in-access"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

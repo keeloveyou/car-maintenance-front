@@ -1,0 +1,172 @@
+.header-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+/* 添加按钮 */
+.add-btn {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 12rpx 24rpx;
+  background: linear-gradient(135deg, #1890ff 0%, #096dd9 100%);
+  border-radius: 40rpx;
+  color: #fff;
+  font-size: 26rpx;
+  box-shadow: 0 4rpx 12rpx rgba(24, 144, 255, 0.3);
+  transition: all 0.3s;
+}
+
+.add-icon {
+  font-size: 32rpx;
+  font-weight: bold;
+  line-height: 1;
+}
+
+/* 车辆卡片 */
+.vehicle-card {
+  padding: 32rpx 24rpx;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  border-radius: 16rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
+  transition: all 0.3s;
+}
+
+.vehicle-card.has-urgent {
+  background: linear-gradient(135deg, #fff7e6 0%, #fff 100%);
+  border-left: 6rpx solid #fa8c16;
+  box-shadow: 0 4rpx 16rpx rgba(250, 140, 22, 0.15);
+}
+
+.vehicle-card:active {
+  transform: scale(0.98);
+  background: #f8f9fa;
+}
+
+/* 车辆图标 */
+.vehicle-icon {
+  font-size: 64rpx;
+  line-height: 1;
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+/* 车辆信息 */
+.vehicle-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.vehicle-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.vehicle-name {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #1a1a1a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+
+/* 紧急提醒徽章 */
+.urgent-badge {
+  flex-shrink: 0;
+  padding: 6rpx 16rpx;
+  background: linear-gradient(135deg, #ff4d4f 0%, #cf1322 100%);
+  border-radius: 24rpx;
+  color: #fff;
+  font-size: 22rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  box-shadow: 0 2rpx 8rpx rgba(255, 77, 79, 0.3);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.vehicle-plate {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #1890ff;
+  margin-bottom: 16rpx;
+  font-family: 'DIN', 'Arial', sans-serif;
+  letter-spacing: 2rpx;
+}
+
+.vehicle-detail {
+  display: flex;
+  flex-direction: row;
+  gap: 32rpx;
+  margin-bottom: 16rpx;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.detail-label {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.detail-value {
+  font-size: 24rpx;
+  color: #666;
+  font-weight: 500;
+}
+
+/* 车辆状态标签 */
+.vehicle-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 8rpx;
+}
+
+.status-tag {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  padding: 8rpx 16rpx;
+  background: #f5f5f5;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  color: #666;
+}
+
+.status-icon {
+  font-size: 24rpx;
+}
+
+/* 箭头 */
+.vehicle-arrow {
+  flex-shrink: 0;
+  font-size: 44rpx;
+  color: #ccc;
+  font-weight: 300;
+  line-height: 1;
+}
+
+/* 滑动删除按钮 */
+.slideview-delete {
+  background: linear-gradient(135deg, #ff4d4f 0%, #cf1322 100%);
+  box-shadow: 0 4rpx 12rpx rgba(255, 77, 79, 0.3);
+}

@@ -1,0 +1,12 @@
+<picker 
+  mode="date" 
+  value="{{value}}" 
+  start="{{start}}" 
+  end="{{end}}"
+  bindchange="onDateChange"
+>
+  <view class="date-picker">
+    <text class="date-value" wx:if="{{value}}">{{value}}</text>
+    <text class="date-placeholder" wx:else>请选择日期</text>
+  </view>
+</picker>

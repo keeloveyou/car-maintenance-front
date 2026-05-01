@@ -1,0 +1,13 @@
+<view class="form-input">
+  <label class="form-label" wx:if="{{label}}">
+    <text class="required-mark" wx:if="{{required}}">*</text>
+    {{label}}
+  </label>
+  <input 
+    class="form-input-field" 
+    type="{{type}}" 
+    value="{{value}}" 
+    placeholder="{{placeholder}}"
+    bindinput="onInput"
+  />
+</view>

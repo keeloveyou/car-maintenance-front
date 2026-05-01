@@ -1,0 +1,8 @@
+<view class="container">
+  <view class="content">
+    <text>测试页面 - 简化版</text>
+    <text>计数：{{count}}</text>
+    <button type="primary" bindtap="onAdd">增加</button>
+    <button type="warn" bindtap="onNavigate">导航到添加车辆页面</button>
+  </view>
+</view>

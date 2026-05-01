@@ -1,0 +1,157 @@
+/* 车辆选择器 */
+.vehicle-selector {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 16rpx 24rpx;
+  background: #f5f7fa;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  flex: 1;
+}
+
+.selector-label {
+  color: #666;
+}
+
+.selector-value {
+  color: #1890ff;
+  font-weight: 600;
+  flex: 1;
+}
+
+.selector-arrow {
+  color: #999;
+  font-size: 28rpx;
+  font-weight: 300;
+}
+
+/* 添加按钮 */
+.add-btn {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 12rpx 24rpx;
+  background: linear-gradient(135deg, #52c41a 0%, #389e0d 100%);
+  border-radius: 40rpx;
+  color: #fff;
+  font-size: 26rpx;
+  box-shadow: 0 4rpx 12rpx rgba(82, 196, 26, 0.3);
+  transition: all 0.3s;
+}
+
+.add-icon {
+  font-size: 32rpx;
+  font-weight: bold;
+  line-height: 1;
+}
+
+/* 保养卡片 */
+.maintenance-card {
+  padding: 32rpx 24rpx;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  border-radius: 16rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
+  transition: all 0.3s;
+}
+
+.maintenance-card:active {
+  transform: scale(0.98);
+  background: #f8f9fa;
+}
+
+/* 保养图标 */
+.maintenance-icon {
+  font-size: 56rpx;
+  line-height: 1;
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+/* 保养信息 */
+.maintenance-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.maintenance-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.maintenance-type {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.maintenance-cost {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #fa8c16;
+}
+
+.maintenance-date {
+  font-size: 26rpx;
+  color: #999;
+  margin-bottom: 16rpx;
+}
+
+.maintenance-detail {
+  display: flex;
+  flex-direction: row;
+  gap: 32rpx;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.detail-label {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.detail-value {
+  font-size: 24rpx;
+  color: #666;
+  font-weight: 500;
+}
+
+.maintenance-remark {
+  display: flex;
+  align-items: flex-start;
+  gap: 8rpx;
+  margin-top: 12rpx;
+  padding-top: 12rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.remark-label {
+  font-size: 24rpx;
+  color: #999;
+  flex-shrink: 0;
+}
+
+.remark-text {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1.5;
+}
+
+/* 箭头 */
+.maintenance-arrow {
+  flex-shrink: 0;
+  font-size: 44rpx;
+  color: #ccc;
+  font-weight: 300;
+  line-height: 1;
+}

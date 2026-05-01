@@ -1,0 +1,5 @@
+<view class="custom-navbar" style="padding-top: {{statusBarHeight}}px;">
+  <view class="navbar-content">
+    <view class="navbar-title">{{title}}</view>
+  </view>
+</view>

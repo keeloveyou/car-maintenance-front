@@ -1,0 +1,79 @@
+<view class="container">
+  <view class="form">
+    <view class="form-item">
+      <text class="form-label">提醒类型</text>
+      <picker mode="selector" range="{{typeOptions}}" range-key="label" bindchange="onTypeChange">
+        <view class="picker-value">
+          <block wx:for="{{typeOptions}}" wx:key="value" wx:if="{{item.value === form.reminder_type}}">{{item.label}}</block>
+          <text wx:if="{{!form.reminder_type}}">请选择</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 维保/保险/年检需要选择车辆 -->
+    <view class="form-item" wx:if="{{form.reminder_type !== 'license'}}">
+      <text class="form-label">关联车辆</text>
+      <picker mode="selector" range="{{vehicles}}" range-key="plate_number" bindchange="onVehicleChange">
+        <view class="picker-value">
+          <block wx:for="{{vehicles}}" wx:key="id" wx:if="{{item.id === form.vehicle_id}}">{{item.plate_number}}</block>
+          <text wx:if="{{!form.vehicle_id}}">请选择车辆</text>
+        </view>
+      </picker>
+    </view>
+
+    <form-input 
+      label="标题" 
+      value="{{form.title}}" 
+      placeholder="请输入提醒标题"
+      required="{{true}}"
+      data-field="title"
+      bindinput="onInputChange"
+    />
+
+    <form-input 
+      label="内容描述" 
+      value="{{form.content}}" 
+      placeholder="可选"
+      data-field="content"
+      bindinput="onInputChange"
+    />
+
+    <view class="form-item">
+      <text class="form-label">提醒日期</text>
+      <date-picker value="{{form.remind_date}}" data-field="remind_date" bindchange="onDateChange" />
+    </view>
+
+    <!-- 驾照特有字段 -->
+    <block wx:if="{{form.reminder_type === 'license'}}">
+      <view class="section-title">驾照信息</view>
+      
+      <form-input 
+        label="驾照类型" 
+        value="{{form.license_type}}" 
+        placeholder="如: C1, C2"
+        data-field="license_type"
+        bindinput="onInputChange"
+      />
+      
+      <view class="form-item">
+        <text class="form-label">领证日期</text>
+        <date-picker value="{{form.issue_date}}" data-field="issue_date" bindchange="onDateChange" />
+      </view>
+      
+      <view class="form-item">
+        <text class="form-label">到期日期</text>
+        <date-picker value="{{form.expire_date}}" data-field="expire_date" bindchange="onDateChange" />
+      </view>
+    </block>
+
+    <!-- 保险/年检特有字段 -->
+    <block wx:if="{{form.reminder_type === 'insurance' || form.reminder_type === 'inspection'}}">
+      <view class="form-item">
+        <text class="form-label">{{form.reminder_type === 'insurance' ? '保险' : '年检'}}到期日期</text>
+        <date-picker value="{{form.expire_date}}" data-field="expire_date" bindchange="onDateChange" />
+      </view>
+    </block>
+
+    <view class="submit-btn btn-primary" bindtap="onSubmit">保存</view>
+  </view>
+</view>

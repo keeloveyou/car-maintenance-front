@@ -1,0 +1,12 @@
+.required {
+  color: #ff4d4f;
+  margin-left: 4rpx;
+}
+
+.button-sp-area {
+  padding: 60rpx 30rpx;
+}
+
+.button-sp-area .weui-btn {
+  width: 100%;
+}

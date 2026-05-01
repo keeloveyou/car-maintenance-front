@@ -1,0 +1,158 @@
+<view class="container">
+  <view class="weui-panel weui-panel_access">
+    <view class="weui-panel__bd">
+      <view class="weui-cells weui-cells_form">
+        <view class="weui-cell weui-cell_access">
+          <view class="weui-cell__hd">
+            <view class="weui-label">品牌 <text class="required">*</text></view>
+          </view>
+          <view class="weui-cell__bd">
+            <picker 
+              range="{{brands}}" 
+              range-key="brand"
+              bindchange="onBrandChange"
+              value="{{brandIndex}}"
+            >
+              <view class="weui-input {{brandIndex === -1 ? 'placeholder' : ''}}">
+                {{brandIndex === -1 ? '请选择品牌' : brands[brandIndex].brand}}
+              </view>
+            </picker>
+          </view>
+        </view>
+        
+        <view class="weui-cell weui-cell_access">
+          <view class="weui-cell__hd">
+            <view class="weui-label">车型 <text class="required">*</text></view>
+          </view>
+          <view class="weui-cell__bd">
+            <picker 
+              range="{{currentModels}}" 
+              bindchange="onModelChange"
+              value="{{modelIndex}}"
+              disabled="{{brandIndex === -1}}"
+            >
+              <view class="weui-input {{modelIndex === -1 ? 'placeholder' : ''}}">
+                {{modelIndex === -1 ? (brandIndex === -1 ? '请先选择品牌' : '请选择车型') : currentModels[modelIndex]}}
+              </view>
+            </picker>
+          </view>
+        </view>
+        
+        <view class="weui-cell weui-cell_access">
+          <view class="weui-cell__hd">
+            <view class="weui-label">车牌号 <text class="required">*</text></view>
+          </view>
+          <view class="weui-cell__bd">
+            <input 
+              class="weui-input"
+              placeholder="请输入车牌号" 
+              value="{{form.plate_number}}"
+              data-field="plate_number"
+              bindinput="onInputChange"
+            />
+          </view>
+        </view>
+        
+        <view class="weui-cell weui-cell_access">
+          <view class="weui-cell__hd">
+            <view class="weui-label">购买日期</view>
+          </view>
+          <view class="weui-cell__bd">
+            <picker 
+              mode="date" 
+              value="{{form.purchase_date}}" 
+              start="1990-01-01" 
+              end="2099-12-31"
+              data-field="purchase_date"
+              bindchange="onDateChange"
+            >
+              <view class="weui-input">
+                {{form.purchase_date || '请选择日期'}}
+              </view>
+            </picker>
+          </view>
+        </view>
+        
+        <view class="weui-cell weui-cell_access">
+          <view class="weui-cell__hd">
+            <view class="weui-label">车辆登记日期</view>
+          </view>
+          <view class="weui-cell__bd">
+            <picker 
+              mode="date" 
+              value="{{form.registration_date}}" 
+              start="1990-01-01" 
+              end="2099-12-31"
+              data-field="registration_date"
+              bindchange="onDateChange"
+            >
+              <view class="weui-input">
+                {{form.registration_date || '请选择日期（用于计算年检）'}}
+              </view>
+            </picker>
+          </view>
+        </view>
+        
+        <view class="weui-cell weui-cell_access">
+          <view class="weui-cell__hd">
+            <view class="weui-label">交强险有效期止</view>
+          </view>
+          <view class="weui-cell__bd">
+            <picker 
+              mode="date" 
+              value="{{form.insurance_compulsory_date}}" 
+              start="1990-01-01" 
+              end="2099-12-31"
+              data-field="insurance_compulsory_date"
+              bindchange="onDateChange"
+            >
+              <view class="weui-input">
+                {{form.insurance_compulsory_date || '请选择日期'}}
+              </view>
+            </picker>
+          </view>
+        </view>
+        
+        <view class="weui-cell weui-cell_access">
+          <view class="weui-cell__hd">
+            <view class="weui-label">商业险有效期止</view>
+          </view>
+          <view class="weui-cell__bd">
+            <picker 
+              mode="date" 
+              value="{{form.insurance_commercial_date}}" 
+              start="1990-01-01" 
+              end="2099-12-31"
+              data-field="insurance_commercial_date"
+              bindchange="onDateChange"
+            >
+              <view class="weui-input">
+                {{form.insurance_commercial_date || '请选择日期'}}
+              </view>
+            </picker>
+          </view>
+        </view>
+        
+        <view class="weui-cell weui-cell_access">
+          <view class="weui-cell__hd">
+            <view class="weui-label">行驶里程 (km)</view>
+          </view>
+          <view class="weui-cell__bd">
+            <input 
+              class="weui-input"
+              type="number"
+              placeholder="请输入行驶里程" 
+              value="{{form.mileage}}"
+              data-field="mileage"
+              bindinput="onInputChange"
+            />
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="button-sp-area">
+    <button class="weui-btn weui-btn_primary" bindtap="onSubmit">保存</button>
+  </view>
+</view>
